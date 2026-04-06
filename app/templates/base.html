@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VulnLab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    code, pre { background: #f4f4f4; padding: .2rem .4rem; }
+    nav a { margin-right: 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    .warn { color: #a33; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">home</a>
+    <a href="/auth/login">login</a>
+    <a href="/search?q=a">search</a>
+    <a href="/files/upload">upload</a>
+    <a href="/admin/">admin</a>
+    <a href="/api/users/1">api user</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

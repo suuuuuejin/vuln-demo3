@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search</h2>
+<form>
+  <input name="q" value="{{ q }}" placeholder="keyword">
+  <button type="submit">Search</button>
+</form>
+
+<h3>Users</h3>
+<ul>
+  {% for row in users %}
+    <li>{{ row['id'] }} / {{ row['username'] }} / {{ row['role'] }} / {{ row['email'] }}</li>
+  {% endfor %}
+</ul>
+<pre>{{ user_sql }}</pre>
+
+<h3>Posts</h3>
+<ul>
+  {% for row in posts %}
+    <li>{{ row['id'] }} / {{ row['author'] }} / {{ row['title'] }} / {{ row['body'] }} / private={{ row['is_private'] }}</li>
+  {% endfor %}
+</ul>
+<pre>{{ post_sql }}</pre>
+{% endblock %}

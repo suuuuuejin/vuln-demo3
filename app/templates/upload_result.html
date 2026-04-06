@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload Result</h2>
+<p>saved as: <a href="/files/uploads/{{ filename }}">{{ filename }}</a></p>
+<p>path: <code>{{ save_path }}</code></p>
+{% endblock %}

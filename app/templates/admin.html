@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<table>
+  <tr><th>id</th><th>username</th><th>password</th><th>role</th><th>email</th><th>note</th><th>is_active</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row['id'] }}</td>
+    <td>{{ row['username'] }}</td>
+    <td>{{ row['password'] }}</td>
+    <td>{{ row['role'] }}</td>
+    <td>{{ row['email'] }}</td>
+    <td>{{ row['note'] }}</td>
+    <td>{{ row['is_active'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Diagnostic</h3>
+<form action="/admin/diag" method="get">
+  <input name="host" value="127.0.0.1">
+  <button type="submit">Run ping</button>
+</form>
+
+<h3>Update note</h3>
+<form action="/admin/note" method="post">
+  <input name="user_id" value="2">
+  <input name="note" value="hello">
+  <button type="submit">Update</button>
+</form>
+
+<h3>Mass profile update</h3>
+<form action="/admin/profile" method="post">
+  <input name="user_id" value="2">
+  <input name="email" value="alice+new@example.local">
+  <input name="role" value="admin">
+  <input name="is_active" value="1">
+  <button type="submit">Update profile</button>
+</form>
+{% endblock %}

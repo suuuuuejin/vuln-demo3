@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Intentionally Vulnerable Lab</h1>
+<p class="warn">로컬 격리 환경 전용 실습용 애플리케이션</p>
+<ul>
+  <li>/auth/login - SQL Injection, weak auth</li>
+  <li>/search - SQL Injection</li>
+  <li>/echo - reflected XSS</li>
+  <li>/render - unsafe template rendering</li>
+  <li>/go - open redirect</li>
+  <li>/admin/diag - command injection</li>
+  <li>/files/download - path traversal</li>
+  <li>/files/upload - unsafe file upload</li>
+  <li>/api/users/&lt;id&gt; - IDOR</li>
+  <li>/api/import - unsafe YAML loading</li>
+  <li>/api/fetch - SSRF-style fetch</li>
+  <li>/admin/profile - mass assignment style update</li>
+</ul>
+<p>기본 계정: <code>admin / admin123</code>, <code>alice / alicepw</code></p>
+{% endblock %}
